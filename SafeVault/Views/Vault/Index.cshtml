@@ -1,0 +1,53 @@
+@model IEnumerable<SafeVault.Models.VaultEntry>
+@{
+    ViewData["Title"] = "My Vault";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>My Vault</h2>
+    <a class="btn btn-primary" asp-action="Create">Add Entry</a>
+</div>
+
+@if (TempData["SuccessMessage"] is string message)
+{
+    <div class="alert alert-success">@message</div>
+}
+
+@if (!Model.Any())
+{
+    <p class="text-muted">No entries yet. Create your first secure vault entry.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Username</th>
+                    <th>Notes</th>
+                    <th>Created</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var entry in Model)
+                {
+                    <tr>
+                        <td>@entry.Title</td>
+                        <td>@entry.AccountUsername</td>
+                        <td>@entry.Notes</td>
+                        <td>@entry.CreatedAt.ToLocalTime().ToString("g")</td>
+                        <td>
+                            <form asp-action="Delete" method="post" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@entry.Id" />
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

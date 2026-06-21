@@ -1,0 +1,50 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="text-center py-5">
+    <h1 class="display-4">SafeVault</h1>
+    <p class="lead">A secure .NET password vault with authentication, RBAC, and hardened input handling.</p>
+
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <a class="btn btn-primary btn-lg" asp-controller="Vault" asp-action="Index">Open My Vault</a>
+    }
+    else
+    {
+        <div class="d-flex justify-content-center gap-2">
+            <a class="btn btn-primary btn-lg" asp-controller="Account" asp-action="Login">Login</a>
+            <a class="btn btn-outline-primary btn-lg" asp-controller="Account" asp-action="Register">Register</a>
+        </div>
+        <p class="mt-4 text-muted small">
+            Demo accounts: <strong>admin / Admin@123</strong> (Admin role) and <strong>demo_user / User@123</strong> (User role).
+        </p>
+    }
+</div>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Input Validation</h5>
+                <p class="card-text">Server-side validation and parameterized EF Core queries prevent SQL injection.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Authentication &amp; RBAC</h5>
+                <p class="card-text">ASP.NET Core Identity enforces login and role-based access for admin features.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">XSS Mitigation</h5>
+                <p class="card-text">Notes are sanitized on write and HTML-encoded when rendered in Razor views.</p>
+            </div>
+        </div>
+    </div>
+</div>

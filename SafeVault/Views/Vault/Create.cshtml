@@ -1,0 +1,42 @@
+@model VaultEntryViewModel
+@{
+    ViewData["Title"] = "Add Vault Entry";
+}
+
+<h2>Add Vault Entry</h2>
+
+<form asp-action="Create" method="post">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="Title" class="form-label"></label>
+        <input asp-for="Title" class="form-control" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="AccountUsername" class="form-label"></label>
+        <input asp-for="AccountUsername" class="form-control" />
+        <span asp-validation-for="AccountUsername" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Secret" class="form-label"></label>
+        <input asp-for="Secret" class="form-control" />
+        <span asp-validation-for="Secret" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Notes" class="form-label"></label>
+        <textarea asp-for="Notes" class="form-control" rows="3"></textarea>
+        <span asp-validation-for="Notes" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save Entry</button>
+    <a asp-action="Index" class="btn btn-link">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

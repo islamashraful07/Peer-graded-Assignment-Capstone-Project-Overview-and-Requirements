@@ -1,0 +1,33 @@
+@model IEnumerable<SafeVault.Models.VaultEntry>
+@{
+    ViewData["Title"] = "Admin Panel";
+}
+
+<h2>Admin Panel</h2>
+<p class="text-muted">Admin-only view of all vault entries (RBAC protected).</p>
+
+<div class="table-responsive">
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Owner</th>
+                <th>Title</th>
+                <th>Username</th>
+                <th>Notes</th>
+                <th>Created</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var entry in Model)
+            {
+                <tr>
+                    <td>@entry.Owner?.UserName</td>
+                    <td>@entry.Title</td>
+                    <td>@entry.AccountUsername</td>
+                    <td>@entry.Notes</td>
+                    <td>@entry.CreatedAt.ToLocalTime().ToString("g")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
